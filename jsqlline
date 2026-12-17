@@ -1,0 +1,12 @@
+#!/bin/bash
+# CACHE_SQLLINE_CLASSPATH=Y VM_OPTS="-Xmx512m" \
+#         JAVA_OPTS="-Dcalcite.model.classes.allowed=org.apache.calcite.adapter.csv.*" \
+#         ./sqlline
+#
+#
+CACHE_SQLLINE_CLASSPATH=Y \
+        # JAVA_OPTS="-Xmx512m -Dcalcite.model.classes.allowed=org.apache.calcite.adapter.csv.CsvSchemaFactory" \
+JAVA_OPTS="-Dcalcite.model.classes.allowed=org.apache.calcite.adapter.csv.CsvSchemaFactory" \
+        ./sqlline \
+        -u "jdbc:calcite:model=example/csv/src/test/resources/model.json" \
+        -n admin -p admin
