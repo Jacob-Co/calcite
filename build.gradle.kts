@@ -436,6 +436,7 @@ val sqllineClasspath by configurations.creating {
 }
 
 dependencies {
+    sqllineClasspath(project(":example:csv"))
     sqllineClasspath(platform(project(":bom")))
     sqllineClasspath(project(":testkit"))
     sqllineClasspath("sqlline:sqlline")
